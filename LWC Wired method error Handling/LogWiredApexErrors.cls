@@ -10,7 +10,7 @@ public with sharing class LogWiredApexErrors {
             return accRecord;
         }catch(Exception ex){
             ErrorWrap objError = new ErrorWrap(ex.getMessage() + '-' + ex.getstacktracestring(), 'LogWiredApexErrors-getAccountDetails()', recordId);
-            throw new AurahandledException(JSON.serialize(ex));
+            throw new AurahandledException(JSON.serialize(objError));
         }
     }
     
